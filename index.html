@@ -27,6 +27,7 @@
   .t-rfm     {--bg:#0B4A41;--fg:#F4F8F6;--accent:#A8E6D8;--soft:rgba(244,248,246,.76);--line:rgba(244,248,246,.22)}
   .t-hospital{--bg:#2E2F31;--fg:#F2F4F6;--accent:#6FB2E4;--soft:rgba(242,244,246,.74);--line:rgba(242,244,246,.2)}
   .t-bicycle {--bg:#EEF2E3;--fg:#24301A;--accent:#5E7D24;--soft:#4F5E40;--line:rgba(36,48,26,.2)}
+  .t-olist   {--bg:#13263F;--fg:#F3F6FA;--accent:#F4A261;--soft:rgba(243,246,250,.76);--line:rgba(243,246,250,.22)}
   .t-coffee  {--bg:#123D1E;--fg:#F6F4E8;--accent:#F2E14C;--soft:rgba(246,244,232,.76);--line:rgba(246,244,232,.22)}
   .t-skills  {--bg:#F4F8F6;--fg:#102A26;--accent:#0F5B50;--soft:#4E6862;--line:#D5E2DD}
   .t-contact {--bg:#0F5B50;--fg:#F4F8F6;--accent:#F1E49A;--soft:rgba(244,248,246,.76);--line:rgba(244,248,246,.24)}
@@ -55,7 +56,7 @@
   .btn.solid:hover{filter:brightness(1.07)}
   .btn.line{color:var(--fg)}
   .btn.line:hover{background:rgba(127,127,127,.14)}
-  .reel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;max-width:780px}
+  .reel{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;max-width:900px}
   .reel a{display:block;text-decoration:none;color:var(--fg)}
   .reel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:4px;border:1px solid var(--line)}
   .reel span{display:block;font-size:.88rem;margin-top:6px;color:var(--soft)}
@@ -139,6 +140,7 @@
     <li><a href="#hospital"><span>Hospital operations</span><i></i></a></li>
     <li><a href="#bicycle"><span>Bicycle retail</span><i></i></a></li>
     <li><a href="#coffee"><span>Coffee shop sales</span><i></i></a></li>
+    <li><a href="#olist"><span>Olist e-commerce (SQL)</span><i></i></a></li>
     <li><a href="#skills"><span>Skills and training</span><i></i></a></li>
     <li><a href="#contact"><span>Contact</span><i></i></a></li>
   </ul>
@@ -160,6 +162,7 @@
         <a href="#hospital"><img src="assets/hospital.jpg" alt="" width="1400" height="795"><span>Hospital operations</span></a>
         <a href="#bicycle"><img src="assets/bicycle.jpg" alt="" width="1400" height="792"><span>Bicycle retail</span></a>
         <a href="#coffee"><img src="assets/coffee.jpg" alt="" width="1232" height="865"><span>Coffee shop sales</span></a>
+        <a href="#olist"><img src="assets/olist-1.jpg" alt="" width="1400" height="728"><span>Olist e-commerce</span></a>
       </div>
     </div>
   </section>
@@ -167,7 +170,7 @@
   <section class="slide t-rfm project anim" id="rfm" data-bar="#F4F8F6">
     <div class="inner">
       <div class="text">
-        <p class="count">Project 1 of 4</p>
+        <p class="count">Project 1 of 5</p>
         <h2>RFM Customer Segmentation &amp; Retention</h2>
         <p class="ask">Which customers of a UK online gift shop are worth the most, and which are slipping away?</p>
         <ul class="did">
@@ -195,7 +198,7 @@
   <section class="slide t-hospital project anim" id="hospital" data-bar="#F2F4F6">
     <div class="inner">
       <div class="text">
-        <p class="count">Project 2 of 4</p>
+        <p class="count">Project 2 of 5</p>
         <h2>Hospital Operations Dashboard</h2>
         <p class="ask">Where is care slow, and where is the hospital short of resources?</p>
         <ul class="did">
@@ -223,7 +226,7 @@
   <section class="slide t-bicycle project anim" id="bicycle" data-bar="#24301A">
     <div class="inner">
       <div class="text">
-        <p class="count">Project 3 of 4</p>
+        <p class="count">Project 3 of 5</p>
         <h2>Bicycle Retail Customer Analysis</h2>
         <p class="ask">Who buys from an Australian bicycle retailer, and which brands make the most money?</p>
         <ul class="did">
@@ -246,7 +249,7 @@
   <section class="slide t-coffee project anim" id="coffee" data-bar="#F6F4E8">
     <div class="inner">
       <div class="text">
-        <p class="count">Project 4 of 4</p>
+        <p class="count">Project 4 of 5</p>
         <h2>Coffee Shop Sales Analysis</h2>
         <p class="ask">When are a 3-store coffee chain's busiest hours, and what sells best?</p>
         <ul class="did">
@@ -266,6 +269,34 @@
     </div>
   </section>
 
+  <section class="slide t-olist project anim" id="olist" data-bar="#F3F6FA">
+    <div class="inner">
+      <div class="text">
+        <p class="count">Project 5 of 5</p>
+        <h2>Olist E-commerce Business Health Check</h2>
+        <p class="ask">How healthy is a Brazilian online marketplace, and where should it focus next?</p>
+        <ul class="did">
+          <li>Loaded 8 related tables (orders, customers, items, payments, reviews, products, sellers, categories) into MySQL</li>
+          <li>Answered 8 business questions with JOINs, CTEs and window functions on 96K delivered orders</li>
+          <li>Covered growth, top categories, regions, delivery time, reviews, payments and repeat buying</li>
+        </ul>
+        <p class="finding">Late orders (8.1% of deliveries) get 1–2 star reviews 54% of the time against 9.2% for on-time orders, and 97% of customers order only once.</p>
+        <ul class="tools" aria-label="Tools"><li>SQL</li><li>MySQL Workbench</li><li>JOINs</li><li>CTEs</li><li>Window functions</li></ul>
+        <div class="btns"><a class="btn solid" href="https://github.com/itkrishdubey-rgb/olist-ecommerce-analysis">SQL queries</a><a class="btn line" href="https://working-thorn-e3a.notion.site/43a96e3daed581beada3f10533e935a0">Full case study</a></div>
+      </div>
+      <figure class="shot" data-gallery>
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+          <img src="assets/olist-2.jpg" alt="Bar chart: late deliveries get 54 percent bad reviews compared with 9.2 percent for on-time deliveries" width="1200" height="690"></div>
+        <div class="tabs" role="group" aria-label="Choose chart">
+          <button type="button" aria-pressed="true" data-src="assets/olist-2.jpg" data-alt="Bar chart: late deliveries get 54 percent bad reviews compared with 9.2 percent for on-time deliveries" data-cap="Late deliveries get about 6 times more bad reviews.">Reviews</button>
+          <button type="button" aria-pressed="false" data-src="assets/olist-1.jpg" data-alt="Line chart of monthly revenue from January 2017 to August 2018" data-cap="Revenue grew 143% year on year, then levelled off in 2018.">Growth</button>
+          <button type="button" aria-pressed="false" data-src="assets/olist-3.jpg" data-alt="Bar chart of revenue share by Brazilian state, with Sao Paulo at 37.4 percent" data-cap="Three states bring 62.5% of revenue.">States</button>
+        </div>
+        <figcaption>Late deliveries get about 6 times more bad reviews.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="slide t-skills skills anim" id="skills" data-bar="#102A26">
     <div class="inner text">
       <h2>Skills and training</h2>
@@ -276,11 +307,11 @@
         <div><h3>Python</h3><ul><li>pandas and NumPy</li><li>Matplotlib and Seaborn</li><li>scikit-learn basics</li><li>Jupyter and Colab</li></ul></div>
       </div>
       <div class="train">
-        <div><b>Data Science &amp; Analytics Internship Programme</b><span>Imarticus Learning, Thane. 120 hours, October 2026 to present.</span></div>
+        <div><b>Data Science &amp; Analytics Internship Programme</b><span>Imarticus Learning, Thane. 120 hours, October to November 2026.</span></div>
         <div><b>Data Analytics Bootcamp</b><span>Cinute Digital Pvt. Ltd. 144 hours: Excel, Power BI, Python and machine learning. April 2026.</span></div>
         <div><b>B.Sc. Information Technology</b><span>Nirmala Memorial Foundation College, Mumbai. 2024 to 2027.</span></div>
       </div>
-      <p class="next">In progress: an Olist e-commerce SQL health check, HR attrition, hotel booking cancellations and a mobile game A/B test. They appear on <a href="https://working-thorn-e3a.notion.site/Krish-Dubey-Data-Analytics-Portfolio-41096e3daed5812092cbe73fb5ba5fa4">my Notion portfolio</a> as they're finished.</p>
+      <p class="next">In progress: HR attrition, hotel booking cancellations and a mobile game A/B test, plus a Power BI dashboard for Olist. They appear on <a href="https://working-thorn-e3a.notion.site/Krish-Dubey-Data-Analytics-Portfolio-41096e3daed5812092cbe73fb5ba5fa4">my Notion portfolio</a> as they're finished.</p>
     </div>
   </section>
 
