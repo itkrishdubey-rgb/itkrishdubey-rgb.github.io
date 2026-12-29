@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Pravin Dubey | Data Analyst Portfolio</title>
+<meta name="description" content="Data analytics portfolio of Krish Pravin Dubey, B.Sc. IT student in Mumbai: projects in Python, SQL, Excel and Power BI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  body{margin:0;font:400 1.02rem/1.6 "Public Sans",system-ui,sans-serif;color:#102A26;background:#102A26}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:1.05}
+  p{margin:0}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent,#F1E49A);outline-offset:3px;border-radius:4px}
+
+  /* every slide fills the screen */
+  .slide{min-height:100vh;min-height:100svh;scroll-snap-align:start;display:flex;align-items:center;
+         padding:76px clamp(20px,5vw,72px) 56px;position:relative;background:var(--bg);color:var(--fg)}
+  .inner{width:100%;max-width:1240px;margin:0 auto}
+
+  /* themes, taken from each project's own dashboard */
+  .t-intro   {--bg:#0F5B50;--fg:#F4F8F6;--accent:#F1E49A;--soft:rgba(244,248,246,.76);--line:rgba(244,248,246,.24)}
+  .t-rfm     {--bg:#0B4A41;--fg:#F4F8F6;--accent:#A8E6D8;--soft:rgba(244,248,246,.76);--line:rgba(244,248,246,.22)}
+  .t-hospital{--bg:#2E2F31;--fg:#F2F4F6;--accent:#6FB2E4;--soft:rgba(242,244,246,.74);--line:rgba(242,244,246,.2)}
+  .t-bicycle {--bg:#EEF2E3;--fg:#24301A;--accent:#5E7D24;--soft:#4F5E40;--line:rgba(36,48,26,.2)}
+  .t-coffee  {--bg:#123D1E;--fg:#F6F4E8;--accent:#F2E14C;--soft:rgba(246,244,232,.76);--line:rgba(246,244,232,.22)}
+  .t-skills  {--bg:#F4F8F6;--fg:#102A26;--accent:#0F5B50;--soft:#4E6862;--line:#D5E2DD}
+  .t-contact {--bg:#0F5B50;--fg:#F4F8F6;--accent:#F1E49A;--soft:rgba(244,248,246,.76);--line:rgba(244,248,246,.24)}
+
+  /* top bar and side dots take the colour of the slide in view */
+  .bar{position:fixed;inset:0 0 auto 0;height:58px;z-index:20;display:flex;align-items:center;justify-content:space-between;
+       padding:0 clamp(20px,5vw,72px);color:var(--barfg,#F4F8F6);transition:color .4s}
+  .bar b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+  .bar a.cv{font-weight:600;text-decoration:none;border:2px solid currentColor;padding:6px 14px;border-radius:6px}
+  .bar a.cv:hover{background:rgba(127,127,127,.15)}
+  .dots{position:fixed;right:clamp(10px,2vw,28px);top:50%;transform:translateY(-50%);z-index:20;list-style:none;margin:0;padding:0;
+        display:flex;flex-direction:column;gap:14px}
+  .dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--barfg,#F4F8F6);font-size:.85rem;font-weight:600;transition:color .4s}
+  .dots span{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;white-space:nowrap}
+  .dots a:hover span,.dots a:focus-visible span{opacity:1;transform:none}
+  .dots i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none;transition:background .2s,transform .2s}
+  .dots a[aria-current="true"] i{background:currentColor;transform:scale(1.25)}
+
+  /* intro slide */
+  .intro h1{font-size:clamp(3rem,7.5vw,6.2rem);font-weight:800;letter-spacing:-.03em}
+  .intro .role{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:500;margin:14px 0 20px;color:var(--accent)}
+  .intro .about{max-width:36em;color:var(--soft);font-size:1.1rem}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+  .btn.solid{background:var(--accent);color:var(--bg)}
+  .btn.solid:hover{filter:brightness(1.07)}
+  .btn.line{color:var(--fg)}
+  .btn.line:hover{background:rgba(127,127,127,.14)}
+  .reel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;max-width:780px}
+  .reel a{display:block;text-decoration:none;color:var(--fg)}
+  .reel img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:4px;border:1px solid var(--line)}
+  .reel span{display:block;font-size:.88rem;margin-top:6px;color:var(--soft)}
+  .reel a:hover span{color:var(--fg);text-decoration:underline}
+
+  /* project slides */
+  .project .inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center}
+  .count{color:var(--accent);font-weight:600;margin-bottom:10px}
+  .project h2{font-size:clamp(2rem,3.8vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+  .ask{font-style:italic;color:var(--soft);margin:14px 0 16px;max-width:32em}
+  .did{margin:0 0 16px;padding-left:1.1em}
+  .did li{margin:5px 0}
+  .finding{font-size:1.1rem;border-left:4px solid var(--accent);padding:4px 0 4px 14px;margin-bottom:16px}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .tools li{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.88rem;font-weight:600}
+  .project .btns{margin-top:22px}
+
+  .shot{margin:0}
+  .frame{border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .t-bicycle .frame{box-shadow:0 18px 44px rgba(36,48,26,.22)}
+  .frame .chrome{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#E6EAE8}
+  .frame .chrome i{width:9px;height:9px;border-radius:50%;background:#C2C9C6}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#fff;transition:opacity .2s}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tabs button{font:inherit;font-size:.88rem;font-weight:600;color:var(--fg);background:transparent;border:1px solid var(--line);
+               border-radius:6px;padding:6px 12px;cursor:pointer}
+  .tabs button:hover{border-color:var(--accent)}
+  .tabs button[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+  .shot figcaption{font-size:.88rem;color:var(--soft);margin-top:10px}
+
+  /* entrance when a slide scrolls into view: text rises line by line, screenshot settles */
+  .anim .text > *{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .anim .shot{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .8s ease .15s,transform .8s ease .15s}
+  .anim.in .text > *{opacity:1;transform:none}
+  .anim.in .text > *:nth-child(2){transition-delay:.06s}.anim.in .text > *:nth-child(3){transition-delay:.12s}
+  .anim.in .text > *:nth-child(4){transition-delay:.18s}.anim.in .text > *:nth-child(5){transition-delay:.24s}
+  .anim.in .text > *:nth-child(6){transition-delay:.3s}.anim.in .text > *:nth-child(7){transition-delay:.36s}
+  .anim.in .shot{opacity:1;transform:none}
+
+  /* skills and contact */
+  .skills h2,.contact h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px}
+  .grid4 h3{font-size:1.25rem;color:var(--accent);margin-bottom:8px}
+  .grid4 ul{list-style:none;margin:0;padding:0}.grid4 li{padding:3px 0}
+  .train{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:2px solid var(--accent);padding-top:22px}
+  .train b{display:block;font-weight:600}
+  .train span{display:block;color:var(--soft);font-size:.95rem;margin-top:4px}
+  .next{margin-top:34px;color:var(--soft);max-width:48em}
+  .next a{color:var(--accent);font-weight:600}
+  .contact .lead{color:var(--soft);font-size:1.15rem;margin:16px 0 0;max-width:34em}
+  .contact footer{position:absolute;bottom:20px;left:clamp(20px,5vw,72px);color:var(--soft);font-size:.88rem}
+
+  @media (max-width:900px){
+    html{scroll-snap-type:y proximity}
+    .slide{padding-top:84px;padding-bottom:64px}
+    .project .inner{grid-template-columns:1fr}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .train{grid-template-columns:1fr}
+    .reel{grid-template-columns:repeat(2,1fr)}
+    .dots{display:none}
+  }
+  @media (max-width:520px){ .grid4{grid-template-columns:1fr} .bar a.cv{padding:5px 10px;font-size:.9rem} }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .anim .text > *,.anim .shot{opacity:1;transform:none;transition:none}
+    .dots span,.dots i,.frame img,.bar,.dots a{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <b>Krish Pravin Dubey</b>
+  <a class="cv" href="assets/Krish_Pravin_Dubey_Resume.pdf" download>Resume</a>
+</header>
+
+<nav aria-label="Slides">
+  <ul class="dots" id="dots">
+    <li><a href="#intro"><span>Intro</span><i></i></a></li>
+    <li><a href="#rfm"><span>RFM segmentation</span><i></i></a></li>
+    <li><a href="#hospital"><span>Hospital operations</span><i></i></a></li>
+    <li><a href="#bicycle"><span>Bicycle retail</span><i></i></a></li>
+    <li><a href="#coffee"><span>Coffee shop sales</span><i></i></a></li>
+    <li><a href="#skills"><span>Skills and training</span><i></i></a></li>
+    <li><a href="#contact"><span>Contact</span><i></i></a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="slide t-intro intro anim" id="intro" data-bar="#F4F8F6">
+    <div class="inner text">
+      <h1>Krish Pravin Dubey</h1>
+      <p class="role">Aspiring Data Analyst, Mumbai</p>
+      <p class="about">B.Sc. IT student (graduating 2027) working hands-on with Python, SQL, Excel and Power BI. I clean messy data, check every number, and turn the results into dashboards and recommendations a business can act on. I'm looking for a Data Analyst internship.</p>
+      <div class="btns">
+        <a class="btn solid" href="#rfm">See my projects</a>
+        <a class="btn line" href="https://github.com/itkrishdubey-rgb">GitHub</a>
+        <a class="btn line" href="https://www.linkedin.com/in/krishpravindubey">LinkedIn</a>
+      </div>
+      <div class="reel">
+        <a href="#rfm"><img src="assets/rfm.jpg" alt="" width="1400" height="882"><span>RFM segmentation</span></a>
+        <a href="#hospital"><img src="assets/hospital.jpg" alt="" width="1400" height="795"><span>Hospital operations</span></a>
+        <a href="#bicycle"><img src="assets/bicycle.jpg" alt="" width="1400" height="792"><span>Bicycle retail</span></a>
+        <a href="#coffee"><img src="assets/coffee.jpg" alt="" width="1232" height="865"><span>Coffee shop sales</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide t-rfm project anim" id="rfm" data-bar="#F4F8F6">
+    <div class="inner">
+      <div class="text">
+        <p class="count">Project 1 of 4</p>
+        <h2>RFM Customer Segmentation &amp; Retention</h2>
+        <p class="ask">Which customers of a UK online gift shop are worth the most, and which are slipping away?</p>
+        <ul class="did">
+          <li>Cleaned 1M+ transactions down to 776K valid rows, logging every step</li>
+          <li>Scored 5,852 customers on Recency, Frequency and Monetary value and grouped them into 10 segments</li>
+          <li>Rebuilt the logic in MySQL with CTEs and NTILE, and re-checked 37 key numbers</li>
+        </ul>
+        <p class="finding">Champions are 14.5% of customers but bring 51.9% of revenue, and £1.6M of past revenue sits with customers who stopped ordering about a year ago.</p>
+        <ul class="tools" aria-label="Tools"><li>Python</li><li>pandas</li><li>MySQL</li><li>Excel</li><li>Cohort analysis</li></ul>
+        <div class="btns"><a class="btn solid" href="https://github.com/itkrishdubey-rgb/rfm-customer-segmentation">Code and data</a><a class="btn line" href="https://working-thorn-e3a.notion.site/44596e3daed5813fac58f59dce8bdf64">Full case study</a></div>
+      </div>
+      <figure class="shot" data-gallery>
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+          <img src="assets/rfm.jpg" alt="Excel RFM dashboard with KPI cards, segment doughnuts and a top 10 customers table" width="1400" height="882"></div>
+        <div class="tabs" role="group" aria-label="Choose screenshot">
+          <button type="button" aria-pressed="true" data-src="assets/rfm.jpg" data-alt="Excel RFM dashboard with KPI cards, segment doughnuts and a top 10 customers table" data-cap="Excel dashboard. A country filter updates every number.">Dashboard</button>
+          <button type="button" aria-pressed="false" data-src="assets/rfm-2.jpg" data-alt="Bar charts comparing each segment's share of customers with its share of revenue" data-cap="Each segment's share of customers vs its share of revenue.">Segments</button>
+          <button type="button" aria-pressed="false" data-src="assets/rfm-3.jpg" data-alt="Cohort retention heatmap by first purchase month" data-cap="Monthly cohort retention heatmap.">Retention</button>
+        </div>
+        <figcaption>Excel dashboard. A country filter updates every number.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide t-hospital project anim" id="hospital" data-bar="#F2F4F6">
+    <div class="inner">
+      <div class="text">
+        <p class="count">Project 2 of 4</p>
+        <h2>Hospital Operations Dashboard</h2>
+        <p class="ask">Where is care slow, and where is the hospital short of resources?</p>
+        <ul class="did">
+          <li>Cleaned 4 tables (patients, departments, beds, staff) and modelled them as a star schema</li>
+          <li>Wrote 15+ DAX measures for occupancy, readmissions, ER time and ratings</li>
+          <li>Built 3 report pages with slicers for department, age group, gender and date</li>
+        </ul>
+        <p class="finding">OPD handles 33% of patients but has the slowest ER response (95.6 vs 27.6 minutes in OT), and 19.7% of patients are readmitted.</p>
+        <ul class="tools" aria-label="Tools"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Data modelling</li></ul>
+        <div class="btns"><a class="btn solid" href="https://github.com/itkrishdubey-rgb/hospital-operations-dashboard">Report and data</a><a class="btn line" href="https://working-thorn-e3a.notion.site/41096e3daed581f18ee4e7d629340cb5">Full case study</a></div>
+      </div>
+      <figure class="shot" data-gallery>
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+          <img src="assets/hospital.jpg" alt="Power BI hospital summary page with patient, revenue, bed and ER KPIs" width="1400" height="795"></div>
+        <div class="tabs" role="group" aria-label="Choose report page">
+          <button type="button" aria-pressed="true" data-src="assets/hospital.jpg" data-alt="Power BI hospital summary page with patient, revenue, bed and ER KPIs" data-cap="Hospital summary: patients, revenue, beds and patient status.">Hospital</button>
+          <button type="button" aria-pressed="false" data-src="assets/hospital-2.jpg" data-alt="Power BI patient summary page with age group, gender, state and length of stay charts" data-cap="Patient summary: age groups, gender, states and length of stay.">Patients</button>
+          <button type="button" aria-pressed="false" data-src="assets/hospital-3.jpg" data-alt="Power BI department summary page with revenue, ratings and ER response by department" data-cap="Department summary: revenue, ratings and ER response time.">Departments</button>
+        </div>
+        <figcaption>Hospital summary: patients, revenue, beds and patient status.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide t-bicycle project anim" id="bicycle" data-bar="#24301A">
+    <div class="inner">
+      <div class="text">
+        <p class="count">Project 3 of 4</p>
+        <h2>Bicycle Retail Customer Analysis</h2>
+        <p class="ask">Who buys from an Australian bicycle retailer, and which brands make the most money?</p>
+        <ul class="did">
+          <li>Merged transactions, demographics and addresses into one master table of 19,625 orders with XLOOKUP and IFNA</li>
+          <li>Answered business questions with SUMIFS and COUNTIFS, then built pivots by state, brand and segment</li>
+          <li>Designed a dashboard with State, Gender and Wealth Segment slicers</li>
+        </ul>
+        <p class="finding">New South Wales drives 53% of revenue, and WeareA2B earns a 66% margin against Norco's 33%.</p>
+        <ul class="tools" aria-label="Tools"><li>Excel</li><li>XLOOKUP</li><li>PivotTables</li><li>Slicers</li></ul>
+        <div class="btns"><a class="btn solid" href="https://github.com/itkrishdubey-rgb/bicycle-retail-customer-analysis">Workbook and data</a><a class="btn line" href="https://working-thorn-e3a.notion.site/41096e3daed581ea9810e4f97012ad87">Full case study</a></div>
+      </div>
+      <figure class="shot">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+          <img src="assets/bicycle.jpg" alt="Excel dashboard for a bicycle retailer with revenue by state, top brands, wealth segment and monthly trend" width="1400" height="792"></div>
+        <figcaption>Excel dashboard with revenue by state, brand, wealth segment and month.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide t-coffee project anim" id="coffee" data-bar="#F6F4E8">
+    <div class="inner">
+      <div class="text">
+        <p class="count">Project 4 of 4</p>
+        <h2>Coffee Shop Sales Analysis</h2>
+        <p class="ask">When are a 3-store coffee chain's busiest hours, and what sells best?</p>
+        <ul class="did">
+          <li>Cleaned 149K transactions and added hour, month, day-type and bill columns</li>
+          <li>Built 10 formula-driven KPIs and 13 pivot insights by hour, store, category and size</li>
+          <li>Designed a dashboard with size, category and store slicers</li>
+        </ul>
+        <p class="finding">Revenue grew 104% from January to June, and 46% of sales happen between 7 and 11 AM, so mornings need the most staff.</p>
+        <ul class="tools" aria-label="Tools"><li>Excel</li><li>SUMIFS</li><li>PivotTables</li><li>Dashboard design</li></ul>
+        <div class="btns"><a class="btn solid" href="https://github.com/itkrishdubey-rgb/coffee-shop-sales-analysis">Project files</a><a class="btn line" href="https://working-thorn-e3a.notion.site/41096e3daed5812fa868c543fadcb528">Full case study</a></div>
+      </div>
+      <figure class="shot">
+        <div class="frame"><div class="chrome"><i></i><i></i><i></i></div>
+          <img src="assets/coffee.jpg" alt="Excel coffee sales dashboard with revenue, orders, sales by hour, top products and monthly sales" width="1232" height="865"></div>
+        <figcaption>Excel dashboard with sales by hour, product, store and month.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide t-skills skills anim" id="skills" data-bar="#102A26">
+    <div class="inner text">
+      <h2>Skills and training</h2>
+      <div class="grid4">
+        <div><h3>Excel</h3><ul><li>XLOOKUP, SUMIFS, COUNTIFS</li><li>PivotTables and slicers</li><li>Power Query</li><li>Dashboards</li></ul></div>
+        <div><h3>SQL (MySQL)</h3><ul><li>JOINs and GROUP BY</li><li>CTEs</li><li>Window functions</li></ul></div>
+        <div><h3>Power BI</h3><ul><li>DAX measures</li><li>Power Query</li><li>Star schema modelling</li><li>Interactive reports</li></ul></div>
+        <div><h3>Python</h3><ul><li>pandas and NumPy</li><li>Matplotlib and Seaborn</li><li>scikit-learn basics</li><li>Jupyter and Colab</li></ul></div>
+      </div>
+      <div class="train">
+        <div><b>Data Science &amp; Analytics Internship Programme</b><span>Imarticus Learning, Thane. 120 hours, October 2026 to present.</span></div>
+        <div><b>Data Analytics Bootcamp</b><span>Cinute Digital Pvt. Ltd. 144 hours: Excel, Power BI, Python and machine learning. April 2026.</span></div>
+        <div><b>B.Sc. Information Technology</b><span>Nirmala Memorial Foundation College, Mumbai. 2024 to 2027.</span></div>
+      </div>
+      <p class="next">In progress: an Olist e-commerce SQL health check, HR attrition, hotel booking cancellations and a mobile game A/B test. They appear on <a href="https://working-thorn-e3a.notion.site/Krish-Dubey-Data-Analytics-Portfolio-41096e3daed5812092cbe73fb5ba5fa4">my Notion portfolio</a> as they're finished.</p>
+    </div>
+  </section>
+
+  <section class="slide t-contact contact anim" id="contact" data-bar="#F4F8F6">
+    <div class="inner text">
+      <h2>Let's talk</h2>
+      <p class="lead">Open to Data Analyst internships, remote or in Mumbai. Email is the fastest way to reach me: it.krishdubey@gmail.com</p>
+      <div class="btns">
+        <a class="btn solid" href="mailto:it.krishdubey@gmail.com">Email me</a>
+        <a class="btn line" href="assets/Krish_Pravin_Dubey_Resume.pdf" download>Download resume</a>
+        <a class="btn line" href="https://www.linkedin.com/in/krishpravindubey">LinkedIn</a>
+        <a class="btn line" href="https://github.com/itkrishdubey-rgb">GitHub</a>
+      </div>
+    </div>
+    <footer>© 2026 Krish Pravin Dubey</footer>
+  </section>
+</main>
+
+<script>
+  // The slide in view runs its entrance, lights its dot, and gives the top bar a readable colour.
+  const slides = [...document.querySelectorAll('.slide')];
+  const links = [...document.querySelectorAll('#dots a')];
+  const bar = document.getElementById('bar'), dots = document.getElementById('dots');
+  const setActive = (s) => {
+    links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + s.id ? 'true' : 'false'));
+    bar.style.setProperty('--barfg', s.dataset.bar);
+    dots.style.setProperty('--barfg', s.dataset.bar);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('in');
+        if (e.isIntersecting && e.intersectionRatio >= 0.5) setActive(e.target);
+      });
+    }, { threshold: [0.2, 0.5] });
+    slides.forEach(s => io.observe(s));
+  } else { slides.forEach(s => s.classList.add('in')); }
+  setActive(slides[0]);
+
+  // Screenshot switcher for projects with several dashboard pages.
+  document.querySelectorAll('[data-gallery]').forEach(fig => {
+    const img = fig.querySelector('.frame img'), cap = fig.querySelector('figcaption');
+    const btns = fig.querySelectorAll('.tabs button');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      btns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      img.style.opacity = 0;
+      setTimeout(() => { img.src = btn.dataset.src; img.alt = btn.dataset.alt; cap.textContent = btn.dataset.cap; img.style.opacity = 1; }, 160);
+    }));
+  });
+</script>
+</body>
+</html>
